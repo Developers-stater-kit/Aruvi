@@ -1,0 +1,131 @@
+/* M5g: the new step comes in at 150 to 350 ms. */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  animation: step-in 200ms var(--ease-fade) 150ms both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.notice {
+  padding: 16px 20px;
+  background: var(--limestone);
+  border-left: 4px solid var(--laterite);
+  font-size: var(--fs-ui);
+}
+
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--laterite-dark);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+}
+
+.problem svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+.inlineLink,
+.inlineButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--laterite);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+.why {
+  font-size: var(--fs-ui);
+}
+
+.back {
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: var(--fs-ui);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .title {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .step {
+    gap: 22px;
+  }
+
+  .title {
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .desktopOnly,
+  .actions:has(> .desktopOnly) > .why {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+}

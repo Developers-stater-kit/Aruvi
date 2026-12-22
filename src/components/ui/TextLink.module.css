@@ -1,0 +1,39 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--control-min);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.light {
+  color: var(--laterite);
+}
+
+.dark {
+  color: var(--ivory);
+}
+
+.plain {
+  color: var(--charcoal);
+}
+
+@media (hover: hover) {
+  .light:hover {
+    color: var(--laterite-dark);
+  }
+
+  .dark:hover {
+    color: var(--limestone);
+  }
+
+  .plain:hover {
+    color: var(--laterite-dark);
+  }
+}

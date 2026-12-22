@@ -1,0 +1,159 @@
+.footer {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 88px max(var(--margin), calc((100% - var(--content)) / 2)) 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 2fr 2fr 3fr;
+  gap: 48px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.wordmark {
+  --lockup-h: 72px;
+  color: var(--ivory);
+}
+
+.malayalam {
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.3;
+  padding-bottom: 10px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+  color: var(--ivory);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+}
+
+.mobileLinks,
+.noticeShort {
+  display: none;
+}
+
+.bottom {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.notice {
+  max-width: 760px;
+  padding-top: 10px;
+}
+
+.legal {
+  display: flex;
+  gap: 24px;
+}
+
+/* Tablet [R]: two columns. */
+@media (max-width: 1199.98px) {
+  .footer {
+    padding-top: 80px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .wordmark {
+    --lockup-h: 58px;
+  }
+}
+
+/* Mobile, board 05: padding 56/20/124 (84 of it for the fixed bar). */
+@media (max-width: 699.98px) {
+  .footer {
+    padding: 56px var(--margin) calc(40px + var(--fixed-bar-h) + env(safe-area-inset-bottom));
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .brand {
+    gap: 26px;
+  }
+
+  .wordmark {
+    --lockup-h: 48px;
+  }
+
+  .malayalam {
+    font-size: 34px;
+  }
+
+  .column {
+    display: none;
+  }
+
+  .mobileLinks {
+    display: block;
+  }
+
+  .mobileLinks ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bottom {
+    margin-top: 26px;
+    padding-top: 0;
+    border-top: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notice {
+    padding-top: 0;
+  }
+
+  .noticeFull {
+    display: none;
+  }
+
+  .noticeShort {
+    display: inline;
+  }
+}

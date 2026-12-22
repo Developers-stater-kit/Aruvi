@@ -1,0 +1,121 @@
+.section {
+  padding: 100px max(var(--margin), calc((100% - var(--content)) / 2)) 110px;
+}
+
+.title {
+  margin-bottom: 30px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  padding: 16px 12px 16px 0;
+  border-bottom: var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  width: 18%;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.table thead th:first-child {
+  width: 28%;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.months {
+  font-weight: 600;
+}
+
+.small {
+  display: none;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-top: 26px;
+}
+
+/* Tablet [R]: the same table at 16 px. */
+@media (max-width: 1199.98px) {
+  .section {
+    padding: 80px var(--margin);
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .table {
+    font-size: var(--fs-small);
+  }
+}
+
+/* Mobile [R]: one small table per room. */
+@media (max-width: 699.98px) {
+  .section {
+    padding: 56px var(--margin) 64px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .section > .table {
+    display: none;
+  }
+
+  .small {
+    display: grid;
+    gap: 32px;
+  }
+
+  .small .table {
+    font-size: var(--fs-ui);
+  }
+
+  .small th,
+  .small td {
+    padding: 10px 0;
+  }
+
+  .caption {
+    text-align: left;
+    padding-bottom: 6px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

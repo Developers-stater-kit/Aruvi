@@ -1,0 +1,293 @@
+/* Desktop: board 1, details 100 px below the picture, price strip at the bottom. */
+.details {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--margin), 1fr)
+    [content-start] 500px minmax(0, 768px)
+    [content-end] minmax(var(--margin), 1fr) [full-end];
+  grid-template-rows: auto auto 1fr;
+  min-height: 420px;
+  padding-top: 100px;
+  transition: opacity 250ms var(--ease-fade);
+}
+
+/* M2c: old text out in 150 ms, new text in over 250 ms. */
+.out {
+  opacity: 0;
+  transition-duration: 150ms;
+}
+
+.lead {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.months {
+  display: none;
+  font-size: var(--fs-ui);
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.safety {
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.facts {
+  grid-column: 3;
+  grid-row: 1;
+  margin-left: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "doing table pack"
+    "doing stream pack";
+  grid-template-rows: auto 1fr;
+  column-gap: 44px;
+  row-gap: 20px;
+  align-items: start;
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+}
+
+.doing {
+  grid-area: doing;
+}
+
+.table {
+  grid-area: table;
+}
+
+.stream {
+  grid-area: stream;
+}
+
+.pack {
+  grid-area: pack;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: var(--lh-ui);
+  padding-bottom: 8px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .inline:hover,
+  .safety:hover {
+    color: var(--laterite);
+  }
+}
+
+.note {
+  display: block;
+  font-size: var(--fs-small);
+}
+
+.more {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  font-size: var(--fs-ui);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+}
+
+.strip {
+  grid-column: full;
+  grid-row: 3;
+  align-self: end;
+  margin-top: 40px;
+  min-height: 76px;
+  padding-inline: max(var(--margin), calc((100% - var(--content)) / 2));
+  background: var(--limestone);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: var(--fs-ui);
+}
+
+.price {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.suffixNarrow {
+  display: none;
+}
+
+/* Tablet, board DialTablet: everything in one flow, details in two columns. */
+@media (max-width: 1199.98px) {
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-height: 0;
+    padding: 80px var(--margin) var(--pad-n);
+  }
+
+  .lead {
+    display: contents;
+  }
+
+  .months {
+    display: block;
+  }
+
+  .headline {
+    font-size: 52px;
+  }
+
+  .text {
+    font-size: 19px;
+  }
+
+  /* Price and button in the flow: price, suffix, then the button below. */
+  .strip {
+    margin-top: 0;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 26px 10px;
+  }
+
+  .stripLabel,
+  .suffixWide {
+    display: none;
+  }
+
+  .suffixNarrow {
+    display: inline;
+  }
+
+  .price {
+    margin-left: 0;
+  }
+
+  .cta {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: var(--button-h);
+  }
+
+  .suffix {
+    font-size: var(--fs-small);
+  }
+
+  .facts {
+    margin-left: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "doing table"
+      "stream pack";
+    grid-template-rows: auto;
+    gap: 28px 36px;
+  }
+
+  .fact {
+    border-top: var(--line);
+    padding: 14px 0;
+  }
+
+  .list {
+    gap: 0;
+  }
+
+  .more {
+    margin-top: 0;
+  }
+}
+
+/* Mobile, board DialMobile: one column, full-width button. */
+@media (max-width: 699.98px) {
+  .details {
+    gap: 18px;
+    padding-top: 70px;
+  }
+
+  .headline {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .text {
+    font-size: var(--fs-ui);
+  }
+
+  .strip {
+    gap: 18px 10px;
+  }
+
+  .cta {
+    justify-self: stretch;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    grid-template-areas: "doing" "table" "stream" "pack";
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details,
+  .out {
+    transition: none;
+  }
+}

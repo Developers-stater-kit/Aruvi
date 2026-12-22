@@ -1,0 +1,119 @@
+.months {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+
+.title {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.month:last-child .title {
+  text-align: left;
+}
+
+/* 48 px buttons beside the month names (6.2). */
+.arrow {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--line-strong);
+  background: transparent;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  border-color: var(--clay);
+  color: var(--clay);
+  cursor: default;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 4px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: var(--fs-min);
+}
+
+.day {
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-fade);
+}
+
+@media (hover: hover) {
+  .day:not([aria-disabled]):not(.end):hover {
+    background: var(--limestone);
+  }
+}
+
+.between {
+  background: var(--limestone);
+}
+
+.end {
+  background: var(--laterite);
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.day[aria-disabled] {
+  color: color-mix(in srgb, var(--charcoal) 45%, var(--ivory));
+  cursor: default;
+}
+
+/* Full nights are struck through, read aloud as "19 November, full" (6.7). */
+.full {
+  text-decoration: line-through;
+}
+
+.note {
+  padding-top: 20px;
+  font-size: var(--fs-ui);
+}
+
+@media (max-width: 699.98px) {
+  .months {
+    grid-template-columns: 1fr;
+  }
+
+  .day {
+    height: 48px;
+  }
+
+  .note {
+    padding-top: 12px;
+    font-size: var(--fs-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day {
+    transition: none;
+  }
+}

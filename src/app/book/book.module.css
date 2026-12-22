@@ -1,0 +1,6 @@
+.noscript {
+  margin: 48px var(--margin);
+  padding: 20px 24px;
+  background: var(--limestone);
+  max-width: 720px;
+}

@@ -1,0 +1,55 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+}
+
+.summary {
+  padding: 16px 20px;
+  background: var(--limestone);
+  border-left: 4px solid var(--laterite);
+  font-size: var(--fs-ui);
+}
+
+.summaryHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--laterite-dark);
+}
+
+.summary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Cancellation panel, limestone (Reserve board). */
+.cancel {
+  padding: 24px 28px;
+  background: var(--limestone);
+  font-size: var(--fs-ui);
+}
+
+.memory {
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 699.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cancel {
+    padding: 20px;
+  }
+
+  .confirm {
+    width: 100%;
+  }
+}

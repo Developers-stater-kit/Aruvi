@@ -1,0 +1,15 @@
+.climb {
+  padding: 60px max(var(--margin), calc((100% - var(--content)) / 2)) 90px;
+}
+
+@media (max-width: 1199.98px) {
+  .climb {
+    padding: 40px var(--margin) 64px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .climb {
+    padding: 8px var(--margin) 48px calc(var(--margin) + 12px);
+  }
+}

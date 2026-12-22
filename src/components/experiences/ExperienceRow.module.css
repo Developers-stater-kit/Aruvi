@@ -1,0 +1,115 @@
+.row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 330px 150px;
+  grid-template-areas: "picture text months price";
+  gap: 44px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: var(--line);
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.picture {
+  grid-area: picture;
+  height: 150px;
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+@media (hover: hover) {
+  .row:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}
+
+.line {
+  font-size: var(--fs-ui);
+}
+
+.months {
+  grid-area: months;
+}
+
+.price {
+  grid-area: price;
+  text-align: right;
+  font-weight: 600;
+}
+
+@media (max-width: 1439.98px) {
+  .row {
+    grid-template-columns: 180px minmax(0, 1fr) 280px 120px;
+    gap: 32px;
+  }
+
+  .picture {
+    height: 124px;
+  }
+
+  .name {
+    font-size: 32px;
+  }
+}
+
+/* Tablet [R]: columns 180, flexible, 260; price under the name. */
+@media (max-width: 1199.98px) {
+  .row {
+    grid-template-columns: 180px minmax(0, 1fr) 260px;
+    grid-template-areas:
+      "picture text months"
+      "picture price months";
+    gap: 8px 28px;
+  }
+
+  .price {
+    text-align: left;
+    align-self: start;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+}
+
+/* Mobile [R]: picture 112 x 96 left, name and price right, month bar below. */
+@media (max-width: 699.98px) {
+  .row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas:
+      "picture text"
+      "picture price"
+      "months months";
+    gap: 6px 16px;
+    padding: 18px 0;
+  }
+
+  .picture {
+    height: 96px;
+  }
+
+  .name {
+    font-size: 26px;
+  }
+
+  .line {
+    font-size: var(--fs-small);
+  }
+
+  .months {
+    padding-top: 14px;
+  }
+}

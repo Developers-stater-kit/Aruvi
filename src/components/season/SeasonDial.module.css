@@ -1,0 +1,174 @@
+/*
+ * Season Dial stage, boards SeasonDial / DialTablet / DialMobile (5.1).
+ * Each season sits on one level of the stepped line. Level y = --l0 + n * --step.
+ * Buttons and marker sit --off into each level (the first one on the margin).
+ */
+.dial {
+  --area: 660px;
+  --pic-h: 636px;
+  --l0: 520px;
+  --step: 32px;
+  --off: 64px;
+  --below: 30px;
+  --marker: 26px;
+  --tab-w: 270px;
+  position: relative;
+  background: var(--ivory);
+}
+
+.stage {
+  position: relative;
+  height: var(--area);
+}
+
+.pictures {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pictures:active {
+  cursor: grabbing;
+}
+
+.picture {
+  height: var(--pic-h) !important;
+  object-fit: cover;
+  object-position: 50% 60%;
+  opacity: 0;
+  background: var(--limestone);
+  transition: opacity var(--dur-dial) var(--ease-fade);
+}
+
+.pictureOn {
+  opacity: 1;
+}
+
+/* M2b: the marker moves across and down to the new level. */
+.marker {
+  position: absolute;
+  z-index: var(--z-content);
+  left: calc(var(--i) * 25% + var(--off) + (var(--margin) - var(--off)) * (1 - min(var(--i), 1)));
+  top: calc(var(--l0) + var(--i) * var(--step) - var(--marker) / 2 - 5px);
+  width: var(--marker);
+  height: var(--marker);
+  box-sizing: content-box;
+  border: 5px solid var(--ivory);
+  border-radius: 50%;
+  background: var(--laterite);
+  pointer-events: none;
+  transition:
+    left var(--dur-dial) var(--ease-stop),
+    top var(--dur-dial) var(--ease-stop);
+}
+
+.tab {
+  position: absolute;
+  z-index: var(--z-content);
+  left: calc(var(--n) * 25% + var(--off) + (var(--margin) - var(--off)) * (1 - min(var(--n), 1)));
+  top: calc(var(--l0) + var(--n) * var(--step) + var(--below));
+  width: min(var(--tab-w), calc(25% - var(--off)));
+  min-height: 68px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--charcoal);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.tabName {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.25;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.tabOn .tabName {
+  border-bottom-color: var(--laterite);
+}
+
+@media (hover: hover) {
+  .tab:hover .tabName {
+    border-bottom-color: var(--clay);
+  }
+
+  .tabOn:hover .tabName {
+    border-bottom-color: var(--laterite);
+  }
+}
+
+.tabMonths {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+/* Tablet: 19 px Anek, 60 px high, active semibold. */
+@media (max-width: 1199.98px) {
+  .dial {
+    --area: 600px;
+    --pic-h: 580px;
+    --l0: 470px;
+    --step: 30px;
+    --off: 28px;
+    --below: 24px;
+    --marker: 22px;
+    --tab-w: 185px;
+  }
+
+  .picture {
+    object-position: 42% 60%;
+  }
+
+  .tab {
+    min-height: 60px;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .tabName {
+    font-family: var(--font-sans);
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .tabOn {
+    font-weight: 600;
+  }
+
+  .tabMonths {
+    display: none;
+  }
+}
+
+/* Mobile: 16 px, a quarter of the width each. */
+@media (max-width: 699.98px) {
+  .dial {
+    --area: 440px;
+    --pic-h: 420px;
+    --l0: 330px;
+    --step: 22px;
+    --off: 14px;
+    --tab-w: 25%;
+  }
+
+  .tab {
+    font-size: var(--fs-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture,
+  .marker,
+  .tabName {
+    transition: none;
+  }
+}

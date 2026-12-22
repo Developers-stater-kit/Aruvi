@@ -1,0 +1,16 @@
+.plan {
+  padding: 110px max(var(--margin), calc((100% - var(--content)) / 2)) 40px;
+  background: var(--limestone);
+}
+
+@media (max-width: 1199.98px) {
+  .plan {
+    padding: 80px var(--margin) 40px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .plan {
+    padding: 56px var(--margin) 40px;
+  }
+}

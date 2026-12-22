@@ -1,0 +1,173 @@
+/*
+ * Motion that cannot live in a component module:
+ * 1. Page transitions (React <ViewTransition> in app/(site)/template.tsx)
+ * 2. M3, the room picture growing into the room page
+ * 3. Scroll reveals and parallax (components/motion/ScrollMotion.tsx)
+ * 4. The film grain over the whole site
+ * Everything here is switched off for reduced motion at the end of the file.
+ */
+
+/* 1. Page transitions. The header and footer stay; the page lifts away and
+   the next one rises in through an opening clip. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: 520ms cubic-bezier(0.7, 0, 0.3, 1) both aruvi-page-out;
+}
+
+::view-transition-new(.page-enter) {
+  animation: 1050ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both aruvi-page-in;
+}
+
+@keyframes aruvi-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-70px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+
+@keyframes aruvi-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(110px);
+    clip-path: inset(22% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+/* 2. M3: the room picture grows into the room page in 560 ms, ease-stop. */
+::view-transition-group(.room-morph) {
+  animation-duration: 760ms;
+  animation-timing-function: var(--ease-stop);
+}
+
+::view-transition-image-pair(.room-morph) {
+  isolation: isolate;
+}
+
+::view-transition-old(.room-morph),
+::view-transition-new(.room-morph) {
+  animation-duration: 760ms;
+  animation-timing-function: var(--ease-fade);
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 3. Scroll reveals. Classes are added by ScrollMotion and removed again
+   once each element has arrived. */
+.rv.rv-text {
+  opacity: 0;
+  translate: 0 36px;
+}
+
+.rv.rv-title {
+  opacity: 0;
+  translate: 0 0.55em;
+  clip-path: inset(-0.2em -0.2em 100% -0.2em);
+}
+
+.rv.rv-picture {
+  clip-path: inset(100% 0 0 0);
+}
+
+.rv.rv-picture img {
+  scale: 1.3;
+}
+
+.rv.rv-in {
+  opacity: 1;
+  translate: 0 0;
+  clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  transition:
+    opacity 900ms var(--ease-fade) var(--rv-delay, 0ms),
+    translate 1150ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms),
+    clip-path 1200ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
+}
+
+.rv.rv-picture.rv-in {
+  clip-path: inset(0);
+  transition: clip-path 1400ms cubic-bezier(0.76, 0, 0.18, 1) var(--rv-delay, 0ms);
+}
+
+.rv.rv-picture.rv-in img {
+  scale: var(--px-scale, 1);
+  transition: scale 1900ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
+}
+
+/* Parallax: large pictures drift a little slower than the page. */
+.px {
+  --px-scale: 1.16;
+}
+
+.px img {
+  scale: var(--px-scale);
+  translate: 0 var(--px, 0px);
+  will-change: translate;
+}
+
+/* 4. Film grain: a still layer of fine noise over everything. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 1.4 0 0 0 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Phones: shorter, simpler page changes and no picture morph. */
+@media (max-width: 699.98px) {
+  ::view-transition-old(.page-exit) {
+    animation-duration: 360ms;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation-duration: 800ms;
+    animation-delay: 200ms;
+  }
+
+  ::view-transition-group(.room-morph) {
+    animation-duration: 0s;
+  }
+
+  .rv.rv-text {
+    translate: 0 24px;
+  }
+}
+
+/* Reduced motion and print: pages simply change, nothing hides or drifts. */
+@media (prefers-reduced-motion: reduce), print {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .rv,
+  .rv img {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+  }
+
+  .px img {
+    scale: none;
+    translate: none;
+  }
+}
+
+@media print {
+  body::after {
+    display: none;
+  }
+}

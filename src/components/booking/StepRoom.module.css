@@ -1,0 +1,151 @@
+.stay {
+  margin-top: -8px;
+  font-size: var(--fs-ui);
+}
+
+/* Reserve board: picture 300 x 176, name 36, price 34. */
+.row {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 210px;
+  gap: 32px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: var(--line);
+}
+
+.row:last-child {
+  border-bottom: var(--line);
+}
+
+.picture {
+  height: 176px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.small {
+  font-size: var(--fs-ui);
+}
+
+.left {
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.price .small {
+  font-size: var(--fs-small);
+}
+
+.rate {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.mixed {
+  font-size: var(--fs-small);
+}
+
+.full {
+  font-weight: 600;
+}
+
+.choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+/* Sold out: the row stays at the end, picture at 60% (6.7). */
+.soldOut .picture {
+  opacity: 0.6;
+}
+
+@media (max-width: 1199.98px) {
+  .row {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px 28px;
+    align-items: start;
+  }
+
+  .picture {
+    height: 150px;
+  }
+
+  .name {
+    font-size: 30px;
+  }
+
+  .price {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    text-align: left;
+  }
+
+  .rate {
+    font-size: 28px;
+  }
+}
+
+/* Mobile: one room per block, picture 350 x 200, full-width button (6.3). */
+@media (max-width: 699.98px) {
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0 0 34px;
+    border: 0;
+  }
+
+  .row:last-child {
+    border: 0;
+  }
+
+  .picture {
+    height: 200px;
+  }
+
+  .name {
+    font-size: 30px;
+  }
+
+  .info {
+    gap: 2px;
+  }
+
+  .price {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 6px;
+  }
+
+  .choose {
+    width: 100%;
+    min-height: 52px;
+  }
+}

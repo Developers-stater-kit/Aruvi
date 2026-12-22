@@ -1,0 +1,148 @@
+.slot {
+  position: relative;
+  height: var(--header-h);
+}
+
+.header {
+  position: absolute;
+  z-index: var(--z-header);
+  inset: 0 0 auto;
+  height: var(--header-h);
+  padding-inline: max(var(--margin), calc((100% - var(--content)) / 2));
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min);
+  color: inherit;
+}
+
+.symbol {
+  display: none;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.menuButton {
+  display: none;
+  width: 48px;
+  height: 48px;
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  align-items: center;
+  justify-content: center;
+}
+
+/* After scrolling, desktop: 64 px forest bar that slides in from above (M5d). */
+.condensed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  max-width: var(--page-max);
+  height: var(--header-condensed-h);
+  gap: 34px;
+  background: var(--forest);
+  color: var(--ivory);
+  animation: header-in var(--dur-fast) var(--ease-out);
+}
+
+.condensed .wordmark {
+  display: none;
+}
+
+.condensed .symbol {
+  display: block;
+}
+
+@keyframes header-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@media (max-width: 1439.98px) {
+  .header {
+    gap: 24px;
+  }
+}
+
+/* Tablet: menu button, Check dates stays (7.1). */
+@media (max-width: 1199.98px) {
+  .header {
+    gap: 24px;
+    padding-inline: var(--margin) calc(var(--margin) - 8px);
+  }
+
+  .wordmark {
+    --lockup-h: 30px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .cta {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  /* Returns when scrolling up (7.3). */
+  .hidden,
+  .revealed {
+    position: fixed;
+    left: 0;
+    right: 0;
+    border-bottom: var(--line);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .hidden {
+    transform: translateY(-100%);
+  }
+
+  .revealed {
+    transform: translateY(0);
+  }
+}
+
+/* Mobile: logo and menu only; the fixed bar replaces Check dates (7.1). */
+@media (max-width: 699.98px) {
+  .header {
+    justify-content: space-between;
+    padding-inline: var(--margin) 8px;
+  }
+
+  .wordmark {
+    --lockup-h: 27px;
+  }
+
+  .cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .condensed {
+    animation: none;
+  }
+
+  .hidden,
+  .revealed {
+    transition: none;
+  }
+}

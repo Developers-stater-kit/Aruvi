@@ -1,0 +1,194 @@
+/* Reserve board: 372 px limestone panel, 32 px padding, total 38. */
+.aside {
+  position: sticky;
+  top: 24px;
+  padding: 32px;
+  background: var(--limestone);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--fs-ui);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: var(--line);
+  border-bottom: var(--line);
+}
+
+.dates > div {
+  padding: 12px 0;
+}
+
+.dates dt {
+  font-size: var(--fs-min);
+}
+
+.dates dd {
+  font-weight: 600;
+}
+
+.line,
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.line span:last-child {
+  white-space: nowrap;
+}
+
+.total {
+  align-items: baseline;
+  padding-top: 14px;
+  border-top: var(--line-strong);
+}
+
+.total span:first-child {
+  font-weight: 600;
+}
+
+.amount {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 1.1;
+}
+
+/* M5h: limestone flashes to ivory behind the total; the number is swapped. */
+.flash {
+  animation: price-flash 800ms linear;
+}
+
+@keyframes price-flash {
+  0% {
+    background: transparent;
+  }
+  25% {
+    background: var(--ivory);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.change {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.note {
+  font-size: var(--fs-small);
+}
+
+.disclosure {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.barText {
+  line-height: 1.4;
+}
+
+.barText strong {
+  font-weight: 600;
+}
+
+.toggleLabel {
+  flex: none;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.panel {
+  padding: 14px 0 6px;
+}
+
+.tabletBar,
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .aside {
+    display: none;
+  }
+
+  .tabletBar {
+    display: flex;
+    padding: 8px var(--margin);
+    background: var(--limestone);
+  }
+}
+
+/* Phone: fixed limestone bar with the main button. */
+@media (max-width: 699.98px) {
+  .tabletBar {
+    display: none;
+  }
+
+  .mobileBar {
+    position: fixed;
+    z-index: var(--z-fixed-bar);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 12px var(--margin) calc(16px + env(safe-area-inset-bottom));
+    background: var(--limestone);
+    border-top: var(--line);
+  }
+
+  .mobileBar .toggleLabel {
+    display: none;
+  }
+
+  .why {
+    font-size: var(--fs-small);
+  }
+
+  .amount {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}

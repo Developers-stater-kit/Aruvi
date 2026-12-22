@@ -1,0 +1,142 @@
+/*
+ * Aruvi House design tokens. Values are taken from the handoff (3.2 to 3.6, 4.1)
+ * and the approved boards. Do not add colours, radii or shadows here: the
+ * design uses square corners, no shadows and no gradients (3.4).
+ */
+:root {
+  /* Colour, 3.2 */
+  --ivory: #f6f3ec;
+  --limestone: #eae5d9;
+  --charcoal: #242822;
+  --forest: #263b32;
+  --laterite: #8f4a32;
+  --laterite-dark: #6f3724;
+  --clay: #a58a69;
+  --veil: rgba(28, 42, 35, 0.52);
+
+  /* Type families, 3.3. Variables are filled by next/font in the root layout. */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-anek-latin), "Segoe UI", sans-serif;
+  --font-ml: var(--font-anek-malayalam), sans-serif;
+
+  /* Interface sizes, 3.3 */
+  --fs-intro: 20px;
+  --fs-body: 18px;
+  --fs-ui: 17px;
+  --fs-small: 16px;
+  --fs-min: 15px;
+  --lh-body: 1.55;
+  --lh-ui: 1.45;
+  --lh-small: 1.4;
+
+  /* Spacing steps, 3.4 */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-44: 44px;
+  --sp-56: 56px;
+  --sp-72: 72px;
+  --sp-90: 90px;
+  --sp-110: 110px;
+  --sp-130: 130px;
+  --sp-150: 150px;
+
+  /* Layout, 3.4. Desktop is the default; media queries below swap values. */
+  --content: 1312px;
+  --page-max: 1920px;
+  --margin: 64px;
+  --col-gap: 24px;
+  --header-h: 88px;
+  --header-condensed-h: 64px;
+  --fixed-bar-h: 0px;
+  /* Section padding: large, normal, small */
+  --pad-l: 150px;
+  --pad-n: 110px;
+  --pad-s: 80px;
+
+  /* Controls, 3.6 */
+  --control-min: 44px;
+  --button-h: 52px;
+  --field-h: 54px;
+  --line: 1px solid var(--clay);
+  --line-strong: 1px solid var(--charcoal);
+
+  /* Layers */
+  --z-picture: 0;
+  --z-edge: 1;
+  --z-content: 2;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-fixed-bar: 45;
+  --z-menu: 60;
+  --z-skip: 100;
+
+  /* Motion, 4.1 */
+  --ease-stop: cubic-bezier(0.3, 0, 0.1, 1);
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-press: 80ms;
+  --dur-dial: 600ms;
+  --dur-gallery: 400ms;
+  --dur-step-marker: 500ms;
+}
+
+/* 1200 to 1439: margin 48 (3.4) */
+@media (max-width: 1439.98px) {
+  :root {
+    --margin: 48px;
+  }
+}
+
+/* Tablet, 700 to 1199 (3.4) */
+@media (max-width: 1199.98px) {
+  :root {
+    --margin: 40px;
+    --col-gap: 20px;
+    --header-h: 80px;
+    --pad-l: 80px;
+    --pad-n: 80px;
+    --pad-s: 80px;
+    --dur-dial: 600ms;
+  }
+}
+
+/* 700 to 819: tablet layout with margin 32 (7.2) */
+@media (max-width: 819.98px) {
+  :root {
+    --margin: 32px;
+  }
+}
+
+/* Mobile, up to 699 (3.4) */
+@media (max-width: 699.98px) {
+  :root {
+    --margin: 20px;
+    --col-gap: 12px;
+    --header-h: 64px;
+    --pad-l: 64px;
+    --pad-n: 64px;
+    --pad-s: 56px;
+    --fixed-bar-h: 84px;
+    --dur-dial: 450ms;
+  }
+}
+
+/* 360 to 389: margin 16 (7.2) */
+@media (max-width: 389.98px) {
+  :root {
+    --margin: 16px;
+  }
+}
+
+/* Landscape phones: the fixed bar shrinks to 64 px (7.4) */
+@media (max-width: 699.98px) and (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --fixed-bar-h: 64px;
+  }
+}

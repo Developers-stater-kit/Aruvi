@@ -1,0 +1,94 @@
+.form {
+  background: var(--limestone);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.summary {
+  padding: 16px 20px;
+  background: var(--ivory);
+  border-left: 4px solid var(--laterite);
+  font-size: var(--fs-ui);
+}
+
+.summaryHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--laterite-dark);
+}
+
+.summary ul {
+  padding-top: 6px;
+}
+
+.summary a {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  color: var(--charcoal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.send {
+  min-height: 54px;
+}
+
+.note {
+  font-size: var(--fs-small);
+}
+
+.done {
+  padding: 20px;
+  background: var(--ivory);
+  border-left: 4px solid var(--forest);
+  font-size: var(--fs-body);
+}
+
+.form > :global(button) {
+  align-self: flex-start;
+}
+
+@media (max-width: 699.98px) {
+  .form {
+    padding: 28px var(--margin) 32px;
+    margin-inline: calc(-1 * var(--margin));
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .send {
+    width: 100%;
+  }
+}

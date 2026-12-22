@@ -1,0 +1,43 @@
+.list {
+  padding: var(--pad-n) max(var(--margin), calc((100% - var(--content)) / 2));
+  display: grid;
+  gap: 56px;
+}
+
+.item {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  padding-top: 20px;
+  border-top: var(--line);
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 8px 20px;
+  font-size: var(--fs-ui);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--button-h);
+  padding: 0 28px;
+  background: var(--laterite);
+  color: var(--ivory);
+  font-weight: 500;
+  text-decoration: none;
+}

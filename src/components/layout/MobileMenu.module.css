@@ -1,0 +1,135 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  background: var(--forest);
+  color: var(--ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.open {
+  animation: menu-in var(--dur-fast) var(--ease-fade) both;
+}
+
+.closing {
+  animation: menu-out var(--dur-fast) var(--ease-fade) both;
+  pointer-events: none;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.top {
+  flex: none;
+  height: var(--header-h);
+  padding: 0 calc(var(--margin) - 8px) 0 var(--margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min);
+  color: var(--ivory);
+}
+
+.close {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav {
+  padding-top: 32px;
+}
+
+/* Items 44 px Newsreader Light, each 22 px further in (3.6). */
+.item {
+  display: inline-block;
+  padding: 9px 0;
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.2;
+  text-decoration: none;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+
+.item[aria-current="page"],
+.smallLink[aria-current="page"] {
+  text-decoration-line: underline;
+}
+
+.small {
+  padding: 32px var(--margin) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 560px;
+}
+
+.smallLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+  color: var(--ivory);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.smallLink[aria-current="page"] {
+  text-decoration-thickness: 2px;
+}
+
+.actions {
+  margin-top: auto;
+  padding: 32px var(--margin) 0;
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .actions {
+    max-width: 600px;
+  }
+}
+
+/* Landscape phones: the menu scrolls (7.4). */
+@media (max-height: 560px) {
+  .item {
+    font-size: 36px;
+    padding: 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open,
+  .closing {
+    animation-duration: 1ms;
+  }
+}

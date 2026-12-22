@@ -1,0 +1,33 @@
+.bar {
+  display: flex;
+  width: 100%;
+}
+
+.month {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-min);
+  font-weight: 400;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--clay);
+}
+
+.on {
+  font-weight: 600;
+  padding-bottom: 3px;
+  border-bottom: 4px solid var(--laterite);
+}
+
+/* [R] current month: a small dot above the letter. */
+.now::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--charcoal);
+}

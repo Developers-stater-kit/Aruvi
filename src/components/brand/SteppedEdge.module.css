@@ -1,0 +1,43 @@
+.edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: var(--z-edge);
+}
+
+/* Which drawing shows at which width: d = desktop, t = tablet, m = mobile.
+   The suffix says whether a tablet and a mobile drawing exist. */
+.only-t-true-false,
+.only-t-true-true,
+.only-m-false-true,
+.only-m-true-true {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .only-d-true-false,
+  .only-d-true-true {
+    display: none;
+  }
+
+  .only-t-true-false,
+  .only-t-true-true {
+    display: block;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .only-d-false-true,
+  .only-t-true-true {
+    display: none;
+  }
+
+  .only-m-false-true,
+  .only-m-true-true {
+    display: block;
+  }
+}

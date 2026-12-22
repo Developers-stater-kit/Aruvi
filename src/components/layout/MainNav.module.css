@@ -1,0 +1,57 @@
+.list {
+  position: relative;
+  display: flex;
+  gap: 34px;
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min);
+  color: inherit;
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+
+/* Without JavaScript the current page keeps a plain underline. */
+.link[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.enhanced .link[aria-current="page"] {
+  text-decoration: none;
+}
+
+/* The underline: 2 px, 8 px below the text (3.6). Slides in 200 ms (M5c). */
+.bar {
+  position: absolute;
+  left: 0;
+  top: 35px;
+  height: 2px;
+  background: currentColor;
+  pointer-events: none;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    width var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.nav:not(.enhanced) .bar,
+.barHidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
+
+@media (max-width: 1439.98px) {
+  .list {
+    gap: 24px;
+  }
+}

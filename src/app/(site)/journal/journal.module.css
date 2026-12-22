@@ -1,0 +1,22 @@
+.title {
+  padding: 90px max(var(--margin), calc((100% - var(--content)) / 2)) 60px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1199.98px) {
+  .title {
+    padding: 64px var(--margin) 48px;
+    font-size: 88px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .title {
+    padding: 40px var(--margin) 32px;
+    font-size: 56px;
+  }
+}

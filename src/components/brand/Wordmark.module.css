@@ -1,0 +1,24 @@
+/* Logo lockup: symbol and wordmark share one height, set by --lockup-h. */
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lockup-h, 33px) * 0.42);
+  height: var(--lockup-h, 33px);
+  color: inherit;
+}
+
+.word {
+  width: auto;
+  height: 100%;
+}
+
+/* The symbol sits on the wordmark's cap height, in the accent colour. */
+.symbol {
+  width: auto;
+  height: 82%;
+  color: var(--lockup-accent, var(--laterite));
+}
+
+:global([data-tone="dark"]) .symbol {
+  color: var(--lockup-accent, var(--clay));
+}

@@ -1,0 +1,137 @@
+.head {
+  padding: 56px max(var(--margin), calc((100% - var(--content)) / 2)) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  max-width: 900px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.meta {
+  font-size: var(--fs-small);
+}
+
+/* Lead picture 1440 x 640 with a one-step edge. */
+.lead {
+  position: relative;
+  height: 680px;
+  overflow: hidden;
+}
+
+.leadPicture {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+}
+
+/* Text column 680 wide, 20 px at 1.65. */
+.body {
+  padding: 40px max(var(--margin), calc((100% - var(--content)) / 2)) 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
+  row-gap: 28px;
+  font-size: var(--fs-intro);
+  line-height: 1.65;
+}
+
+.body > * {
+  grid-column: 1;
+}
+
+.summary {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+.notWritten {
+  padding: 16px 20px;
+  background: var(--limestone);
+}
+
+/* One pull line, 44 px, starting in the left margin. No quotation marks. */
+.pull {
+  grid-column: 1 / -1;
+  margin-left: calc(-1 * var(--margin) + 16px);
+  padding: 24px 0;
+  max-width: 900px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+/* Inline picture 900 wide, breaking out of the text column to the right. */
+.inline {
+  grid-column: 1 / -1;
+  width: min(900px, 100%);
+  aspect-ratio: 900 / 560;
+}
+
+.end {
+  padding-top: 12px;
+  border-top: var(--line);
+}
+
+@media (max-width: 1199.98px) {
+  .head {
+    padding: 40px var(--margin) 40px;
+  }
+
+  .title {
+    font-size: 52px;
+  }
+
+  .lead {
+    height: 520px;
+  }
+
+  .leadPicture {
+    height: 480px;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+    padding: 32px var(--margin) 64px;
+  }
+
+  .pull {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .title {
+    font-size: 40px;
+    line-height: 1.12;
+  }
+
+  .lead {
+    height: 380px;
+  }
+
+  .leadPicture {
+    height: 360px;
+  }
+
+  .body {
+    font-size: var(--fs-body);
+  }
+
+  .summary {
+    font-size: 24px;
+  }
+
+  .pull {
+    font-size: 32px;
+  }
+}

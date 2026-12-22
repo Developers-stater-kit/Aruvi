@@ -1,0 +1,85 @@
+.notice {
+  min-height: 40px;
+  padding: 8px var(--margin);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forest);
+  color: var(--ivory);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.short {
+  display: none;
+}
+
+/* The header shares its 230 px with the progress line drawn over it. */
+.header {
+  position: relative;
+  z-index: var(--z-content);
+  height: 230px;
+  padding: 34px var(--margin) 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* Confirmation: no progress line, so the header is only as tall as the wordmark row. */
+.compact {
+  height: 112px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--charcoal);
+  pointer-events: auto;
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 699.98px) {
+  .notice {
+    padding: 9px var(--margin);
+    font-size: var(--fs-min);
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .header {
+    height: 64px;
+    padding: 0 8px 0 var(--margin);
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .logo svg {
+    width: 104px;
+    height: auto;
+  }
+
+  .menuButton {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--charcoal);
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,46 @@
+.placeholder {
+  min-height: 70vh;
+}
+
+/* Reserve board: content from 316 (86 under the line), columns 1fr 372, gap 72. */
+.layout {
+  padding: 86px max(var(--margin), calc((100% - var(--content)) / 2)) 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 72px;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+.concept {
+  padding: 0 max(var(--margin), calc((100% - var(--content)) / 2)) 40px;
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 1439.98px) {
+  .layout {
+    gap: 56px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 48px var(--margin) 72px;
+  }
+}
+
+/* Phones keep room for the fixed limestone bar. */
+@media (max-width: 699.98px) {
+  .layout {
+    padding: 6px var(--margin) 48px;
+  }
+
+  .app:not([data-step="details"]) .concept {
+    padding-bottom: 200px;
+  }
+}

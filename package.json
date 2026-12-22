@@ -1,0 +1,34 @@
+{
+  "name": "aruvi-house",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aruvi House — a fictional 12-room house beside a stream in Wayanad, Kerala. Portfolio concept website.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets": "node scripts/build-assets.mjs",
+    "check:lines": "node scripts/check-lines.mjs"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.2.0",
+    "sharp": "^0.35.6",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

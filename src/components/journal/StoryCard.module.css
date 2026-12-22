@@ -1,0 +1,117 @@
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .link:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+  }
+}
+
+.meta {
+  font-size: var(--fs-small);
+}
+
+/* Lead: picture 900 x 600 touching the left edge, text beside, bottom aligned. */
+.lead .link {
+  display: grid;
+  grid-template-columns: minmax(0, calc(900 / 1440 * 100%)) minmax(0, 1fr);
+  gap: 60px;
+  align-items: end;
+  padding-right: var(--margin);
+}
+
+.lead .picture {
+  height: 600px;
+}
+
+.lead .title {
+  font-size: 56px;
+  line-height: 1.08;
+}
+
+.pairFirst {
+  padding-top: 120px;
+}
+
+.pairFirst .picture {
+  height: 420px;
+}
+
+.pairSecond .picture {
+  height: 620px;
+}
+
+@media (max-width: 1439.98px) {
+  .lead .title {
+    font-size: 48px;
+  }
+}
+
+/* Tablet [R]: lead full width, two columns below. */
+@media (max-width: 1199.98px) {
+  .lead .link {
+    display: flex;
+    padding: 0;
+  }
+
+  .lead .picture {
+    height: 480px;
+  }
+
+  .lead .text {
+    padding: 0 var(--margin);
+  }
+
+  .pairFirst {
+    padding-top: 0;
+  }
+
+  .pairFirst .picture,
+  .pairSecond .picture {
+    height: 360px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+}
+
+/* Mobile [R]: one column, pictures 390 x 300, titles 32. */
+@media (max-width: 699.98px) {
+  .lead .picture,
+  .pairFirst .picture,
+  .pairSecond .picture {
+    height: 300px;
+  }
+
+  .title,
+  .lead .title {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .summary {
+    font-size: var(--fs-ui);
+  }
+}

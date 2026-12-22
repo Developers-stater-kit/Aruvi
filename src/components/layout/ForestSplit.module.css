@@ -1,0 +1,125 @@
+.band {
+  display: grid;
+  align-items: center;
+  background: var(--forest);
+  color: var(--ivory);
+  scroll-margin-top: 80px;
+}
+
+.seasons {
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  gap: 90px;
+}
+
+.seasons .picture {
+  height: 560px;
+}
+
+.seasons .copy {
+  padding-right: var(--margin);
+  max-width: 720px;
+  gap: 18px;
+}
+
+.travel {
+  grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+}
+
+.travel .picture {
+  height: 660px;
+}
+
+.travel .copy {
+  padding: 80px var(--margin) 80px 80px;
+  max-width: 720px;
+  gap: 22px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.travel .title {
+  font-size: 56px;
+}
+
+.copy p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 1439.98px) {
+  .seasons,
+  .travel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .travel .copy {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .seasons,
+  .travel {
+    gap: 40px;
+  }
+
+  .seasons .picture,
+  .travel .picture {
+    height: 100%;
+    min-height: 480px;
+  }
+
+  .seasons .copy,
+  .travel .copy {
+    padding: 64px var(--margin) 64px 0;
+  }
+
+  .title,
+  .travel .title {
+    font-size: 40px;
+  }
+}
+
+/* Mobile: picture on top, 300 high. */
+@media (max-width: 699.98px) {
+  .seasons,
+  .travel {
+    display: block;
+  }
+
+  .seasons .picture,
+  .travel .picture {
+    height: 300px;
+    min-height: 0;
+  }
+
+  .seasons .copy,
+  .travel .copy {
+    padding: 32px var(--margin) 56px;
+    gap: 16px;
+  }
+
+  .title,
+  .travel .title {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .copy p {
+    font-size: var(--fs-ui);
+  }
+}

@@ -1,0 +1,100 @@
+/* Desktop, board 04: 760 tall, veil, title bottom left, booking bar right. */
+.section {
+  position: relative;
+  height: 760px;
+  overflow: hidden;
+  color: var(--ivory);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--veil);
+}
+
+.title {
+  position: absolute;
+  z-index: var(--z-content);
+  left: var(--margin);
+  bottom: 80px;
+  width: min(720px, calc(100% - 2 * var(--margin) - 580px));
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 84px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.bar {
+  position: absolute;
+  z-index: var(--z-content);
+  right: var(--margin);
+  bottom: 88px;
+}
+
+.button {
+  display: none;
+}
+
+@media (max-width: 1439.98px) {
+  .title {
+    font-size: clamp(64px, 5.8vw, 84px);
+  }
+}
+
+/* Tablet [R]: 640 tall, a button instead of the bar. */
+@media (max-width: 1199.98px) {
+  .section {
+    height: 640px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 0 var(--margin) 72px;
+  }
+
+  .title {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(560px, 100%);
+    font-size: 64px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .button {
+    position: relative;
+    z-index: var(--z-content);
+    display: inline-flex;
+  }
+}
+
+/* Mobile, board 05: 520 tall, full-width button. */
+@media (max-width: 699.98px) {
+  .section {
+    height: 520px;
+    gap: 22px;
+    padding-bottom: 48px;
+  }
+
+  .title {
+    width: min(330px, 100%);
+    font-size: 48px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

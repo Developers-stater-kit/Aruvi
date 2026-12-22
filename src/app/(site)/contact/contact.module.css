@@ -1,0 +1,105 @@
+/* Contact board: columns 5:6, gap 110. */
+.page {
+  padding: 90px max(var(--margin), calc((100% - var(--content)) / 2)) 120px;
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 110px;
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 92px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro {
+  font-size: var(--fs-intro);
+}
+
+.rows {
+  align-self: stretch;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: var(--line);
+}
+
+.row:first-child {
+  border-top: var(--line);
+}
+
+.row dt {
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding-top: 8px;
+}
+
+@media (max-width: 1439.98px) {
+  .page {
+    gap: 72px;
+  }
+
+  .title {
+    font-size: 76px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .page {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 64px var(--margin) 80px;
+  }
+
+  .side {
+    max-width: 640px;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+}
+
+/* Mobile [R]: contact rows first, form second with 20 px padding. */
+@media (max-width: 699.98px) {
+  .page {
+    padding: 40px var(--margin) 0;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .intro {
+    font-size: var(--fs-ui);
+  }
+
+  .row {
+    grid-template-columns: 110px 1fr;
+    font-size: var(--fs-ui);
+  }
+}

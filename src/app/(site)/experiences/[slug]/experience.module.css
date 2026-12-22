@@ -1,0 +1,296 @@
+/* Desktop, ExperienceDetail board. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  min-height: 820px;
+}
+
+.lead {
+  padding: 70px 0 60px var(--margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.leadText {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 84px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 480px;
+  font-size: var(--fs-intro);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* Lower pool and hill walk keep their weather rule near the button (2.8). */
+.rule {
+  max-width: 480px;
+  padding-left: 14px;
+  border-left: 3px solid var(--laterite);
+  font-size: var(--fs-ui);
+}
+
+.picture {
+  margin-left: 64px;
+  min-height: 820px;
+}
+
+.body {
+  padding: 110px max(var(--margin), calc((100% - var(--content)) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  gap: 110px;
+}
+
+.h2 {
+  margin-bottom: 28px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.details .h2 {
+  margin-bottom: 20px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: var(--line);
+}
+
+.time {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.details {
+  scroll-margin-top: 96px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  padding: 14px 0;
+  border-bottom: var(--line);
+  font-size: var(--fs-ui);
+}
+
+.detail dt {
+  font-weight: 600;
+}
+
+.closing {
+  position: relative;
+  height: 640px;
+  margin-bottom: 90px;
+  overflow: hidden;
+}
+
+.closingMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.closingPicture {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 595px;
+}
+
+.closingLine {
+  position: absolute;
+  z-index: var(--z-content);
+  left: var(--margin);
+  top: 460px;
+  width: min(620px, 50%);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+@media (max-width: 1439.98px) {
+  .title {
+    font-size: 68px;
+  }
+
+  .picture {
+    margin-left: 48px;
+  }
+
+  .body {
+    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+
+  .closingLine {
+    font-size: 38px;
+  }
+}
+
+/* Tablet [R]: two columns, 820 high. */
+@media (max-width: 1199.98px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+  }
+
+  .lead {
+    padding: 48px 0 48px var(--margin);
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .intro {
+    font-size: var(--fs-body);
+  }
+
+  .picture {
+    margin-left: 32px;
+    min-height: 640px;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 80px var(--margin);
+  }
+
+  .h2 {
+    font-size: 40px;
+  }
+
+  .closing {
+    height: 560px;
+  }
+
+  .closingPicture {
+    height: 520px;
+  }
+
+  .closingLine {
+    top: auto;
+    bottom: 24px;
+    width: 52%;
+    font-size: 34px;
+  }
+}
+
+/* Mobile [R]: picture first, then H1 44 and the button. */
+@media (max-width: 699.98px) {
+  .top {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .picture {
+    margin-left: 0;
+    min-height: 0;
+    height: 440px;
+  }
+
+  .lead {
+    padding: 28px var(--margin) 48px;
+    gap: 20px;
+  }
+
+  .leadText {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .intro {
+    font-size: var(--fs-ui);
+  }
+
+  .actions > a {
+    width: 100%;
+  }
+
+  .body {
+    padding: 0 var(--margin) 56px;
+    gap: 48px;
+  }
+
+  .h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+  }
+
+  .step {
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    font-size: var(--fs-ui);
+  }
+
+  .time {
+    font-size: 28px;
+  }
+
+  .detail {
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+  }
+
+  /* 390 x 300 picture, the sentence 32 px below it. */
+  .closing {
+    height: auto;
+    margin-bottom: 56px;
+  }
+
+  .closingMedia {
+    position: relative;
+    height: 320px;
+  }
+
+  .closingPicture {
+    height: 300px;
+  }
+
+  .closingLine {
+    position: static;
+    width: auto;
+    padding: 8px var(--margin) 0;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+}

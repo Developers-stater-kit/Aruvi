@@ -1,0 +1,71 @@
+.section {
+  padding: 150px max(var(--margin), calc((100% - var(--content)) / 2)) 130px;
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 90px;
+  align-items: end;
+}
+
+.line {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 52px;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.short {
+  display: none;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 1439.98px) {
+  .line {
+    font-size: clamp(44px, 3.7vw, 52px);
+  }
+
+  .section {
+    gap: 64px;
+  }
+}
+
+/* Tablet [R]: one column, 40 px text, padding 96/40 (2.3, section 3). */
+@media (max-width: 1199.98px) {
+  .section {
+    padding: 96px var(--margin);
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .line {
+    font-size: 40px;
+  }
+}
+
+/* Mobile, board 05: the short line only. */
+@media (max-width: 699.98px) {
+  .section {
+    padding: 64px var(--margin) 56px;
+  }
+
+  .line {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .long,
+  .side {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

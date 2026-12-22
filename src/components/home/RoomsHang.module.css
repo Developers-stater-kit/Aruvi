@@ -1,0 +1,263 @@
+/* Desktop, board 04: three cards hang from the line at 110, 180 and 250. */
+.section {
+  position: relative;
+  padding: 0 max(var(--margin), calc((100% - var(--content)) / 2)) 60px;
+}
+
+.title {
+  position: absolute;
+  z-index: var(--z-content);
+  right: max(var(--margin), calc((100% - var(--content)) / 2));
+  top: 70px;
+  width: 420px;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 460fr) minmax(0, 360fr) minmax(0, 396fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.card:nth-child(1) {
+  margin-top: 110px;
+}
+
+.card:nth-child(2) {
+  margin-top: 180px;
+}
+
+.card:nth-child(3) {
+  margin-top: 250px;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.image {
+  margin-bottom: 14px;
+}
+
+.card:nth-child(1) .image {
+  aspect-ratio: 460 / 520;
+}
+
+.card:nth-child(2) .image {
+  aspect-ratio: 360 / 430;
+}
+
+.card:nth-child(3) .image {
+  aspect-ratio: 396 / 330;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .link:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}
+
+.priceShort,
+.line2,
+.noteShort {
+  display: none;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.foot {
+  margin-top: 84px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Tablet, HomeTablet: one wide card, then two. */
+@media (max-width: 1199.98px) {
+  .section {
+    padding: 80px var(--margin);
+  }
+
+  .line {
+    display: none;
+  }
+
+  .title {
+    position: static;
+    width: min(440px, 100%);
+    margin-bottom: 40px;
+    text-align: left;
+    font-size: 52px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .card:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .card:nth-child(n) .image {
+    aspect-ratio: auto;
+    height: 260px;
+    margin-bottom: 4px;
+  }
+
+  .card:first-child .image {
+    height: 420px;
+    margin-bottom: 6px;
+  }
+
+  .link {
+    gap: 0;
+  }
+
+  .name {
+    font-size: 30px;
+  }
+
+  .card:first-child .head {
+    display: flex;
+  }
+
+  .card:first-child .name {
+    font-size: 34px;
+  }
+
+  .head {
+    display: block;
+  }
+
+  .priceShort {
+    display: block;
+    font-weight: 600;
+  }
+
+  .line1,
+  .price {
+    display: none;
+  }
+
+  .foot {
+    margin-top: 40px;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+}
+
+/* Mobile, board 05: full-width pictures, each 20 px further in. */
+@media (max-width: 699.98px) {
+  .section {
+    padding: 64px 0 56px;
+  }
+
+  .title {
+    padding: 0 var(--margin);
+    margin-bottom: 28px;
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .cards {
+    display: block;
+  }
+
+  .card {
+    padding-bottom: 36px;
+  }
+
+  .card:nth-child(2) {
+    padding-left: 20px;
+  }
+
+  .card:nth-child(3) {
+    padding-left: 40px;
+  }
+
+  .link {
+    gap: 4px;
+  }
+
+  .card:nth-child(n) .image {
+    height: 270px;
+    margin-bottom: 12px;
+  }
+
+  .head,
+  .card:first-child .head {
+    display: flex;
+    padding: 0 var(--margin);
+  }
+
+  .name,
+  .card:first-child .name {
+    font-size: 28px;
+  }
+
+  .priceShort {
+    font-size: var(--fs-ui);
+  }
+
+  .from {
+    display: none;
+  }
+
+  .line2 {
+    display: block;
+    padding: 0 var(--margin);
+    font-size: var(--fs-ui);
+  }
+
+  .foot {
+    margin-top: 0;
+    padding: 0 var(--margin);
+    font-size: var(--fs-small);
+  }
+
+  .foot > a {
+    display: none;
+  }
+
+  .noteLong {
+    display: none;
+  }
+
+  .noteShort {
+    display: inline;
+  }
+}

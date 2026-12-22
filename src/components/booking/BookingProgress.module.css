@@ -1,0 +1,125 @@
+.progress {
+  position: relative;
+  height: 230px;
+  margin-top: -230px;
+  pointer-events: none;
+}
+
+.wide,
+.narrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--clay);
+  stroke-width: 2px;
+}
+
+.narrow {
+  display: none;
+}
+
+/* M5f: the marker moves to the next level in 500 ms, ease-stop. */
+.knob {
+  position: absolute;
+  left: var(--kx);
+  top: var(--ky);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: var(--laterite);
+  transition:
+    left var(--dur-step-marker) var(--ease-stop),
+    top var(--dur-step-marker) var(--ease-stop);
+}
+
+.steps {
+  position: absolute;
+  inset: 0;
+}
+
+.step {
+  position: absolute;
+  left: max(var(--margin), var(--x));
+  top: var(--y);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: var(--fs-body);
+  pointer-events: auto;
+}
+
+.label[data-current] {
+  font-weight: 600;
+}
+
+button.label {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--clay);
+}
+
+@media (hover: hover) {
+  button.label:hover {
+    text-decoration-color: var(--charcoal);
+  }
+}
+
+.announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+  .label {
+    font-size: var(--fs-small);
+  }
+}
+
+/* Mobile: the 390 x 54 line under the header, no labels. */
+@media (max-width: 699.98px) {
+  .progress {
+    height: 54px;
+    margin-top: 0;
+  }
+
+  .wide,
+  .steps {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  .knob {
+    left: var(--mx);
+    top: var(--my);
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    transition: none;
+  }
+}

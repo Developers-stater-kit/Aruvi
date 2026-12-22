@@ -1,0 +1,221 @@
+/* Desktop, RoomDetail board: 860 tall, picture 746 in a 760 box. */
+.gallery {
+  position: relative;
+  height: 860px;
+}
+
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 760px;
+  overflow: hidden;
+  touch-action: pan-y;
+  background: var(--ivory);
+}
+
+.picture {
+  height: 746px !important;
+  bottom: auto !important;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: opacity var(--dur-gallery) var(--ease-fade), transform 250ms var(--ease-out);
+}
+
+.on {
+  opacity: 1;
+}
+
+.dragging {
+  transition: none;
+}
+
+.arrows {
+  position: absolute;
+  z-index: var(--z-content);
+  right: var(--margin);
+  top: 600px;
+  display: flex;
+  gap: 2px;
+}
+
+.arrow {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    background: var(--limestone);
+  }
+}
+
+.title {
+  position: absolute;
+  z-index: var(--z-content);
+  left: var(--margin);
+  top: 676px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 92px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.thumbs {
+  position: absolute;
+  z-index: var(--z-content);
+  right: var(--margin);
+  top: 756px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.counter {
+  padding: 0 12px 12px 0;
+  font-size: var(--fs-small);
+}
+
+.thumb {
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color var(--dur-gallery) var(--ease-fade);
+}
+
+.thumbOn {
+  border-bottom-color: var(--laterite);
+}
+
+.thumbImg {
+  display: block;
+  width: 132px;
+  height: 88px;
+  object-fit: cover;
+}
+
+@media (max-width: 1439.98px) {
+  .title {
+    font-size: 80px;
+  }
+
+  .thumbImg {
+    width: 110px;
+    height: 74px;
+  }
+
+  .thumbs {
+    top: 770px;
+  }
+}
+
+/* Tablet [R]: picture 820 x 560, H1 72. */
+@media (max-width: 1199.98px) {
+  .gallery {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: 580px;
+  }
+
+  .picture {
+    height: 560px !important;
+  }
+
+  .arrows {
+    top: 440px;
+  }
+
+  .title {
+    position: static;
+    padding: 0 var(--margin);
+    margin-top: -24px;
+    font-size: 72px;
+    line-height: 1.08;
+  }
+
+  .thumbs {
+    position: static;
+    padding: 20px var(--margin) 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .counter {
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  .thumbImg {
+    width: 120px;
+    height: 80px;
+  }
+}
+
+/* Mobile, RoomMobile board: 390 x 480, counter badge, swipe. */
+@media (max-width: 699.98px) {
+  .stage {
+    height: 500px;
+  }
+
+  .picture {
+    height: 480px !important;
+    object-position: 32% 50%;
+  }
+
+  .arrows {
+    top: 372px;
+    right: 8px;
+  }
+
+  .arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .title {
+    margin-top: 0;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .thumbs {
+    display: contents;
+  }
+
+  .counter {
+    position: absolute;
+    z-index: var(--z-content);
+    right: 16px;
+    top: 16px;
+    padding: 4px 12px;
+    background: var(--ivory);
+    flex-basis: auto;
+  }
+
+  .caption,
+  .thumb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture,
+  .thumb {
+    transition: none;
+  }
+}

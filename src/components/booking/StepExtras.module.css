@@ -1,0 +1,194 @@
+/* Reserve board, extras: picture 220 x 130, name 30, Add button 118 x 48. */
+.row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto auto;
+  gap: 16px 28px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: var(--line);
+}
+
+.row:last-child {
+  border-bottom: var(--line);
+}
+
+.picture {
+  height: 130px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.small {
+  font-size: var(--fs-ui);
+  max-width: 420px;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* M5k: colour and word change in 200 ms. */
+.toggle {
+  min-width: 118px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: var(--line-strong);
+  background: var(--ivory);
+  color: var(--charcoal);
+  font: inherit;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-fade),
+    color var(--dur-fast) var(--ease-fade);
+}
+
+@media (hover: hover) {
+  .toggle:not(.on):hover {
+    background: var(--limestone);
+  }
+}
+
+.on {
+  border-color: var(--laterite);
+  background: var(--laterite);
+  color: var(--ivory);
+}
+
+.directions {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  border: 0;
+  padding: 0;
+}
+
+.radio,
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+
+.check > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio input,
+.check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--laterite);
+}
+
+.prefs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.prefsTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.hint {
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 1199.98px) {
+  .row {
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+  }
+
+  .picture {
+    grid-row: span 2;
+    height: 120px;
+  }
+
+  .toggle {
+    grid-column: 3;
+  }
+
+  .price {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Mobile (6.10): 96 px square picture, name 24, full-width button, 48 px rows. */
+@media (max-width: 699.98px) {
+  .row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: start;
+  }
+
+  .picture {
+    grid-row: span 2;
+    width: 96px;
+    height: 96px;
+  }
+
+  .name {
+    font-size: 24px;
+  }
+
+  .price {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .toggle,
+  .directions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .options {
+    flex-direction: column;
+  }
+
+  .prefsTitle {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}

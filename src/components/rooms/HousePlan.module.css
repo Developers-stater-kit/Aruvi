@@ -1,0 +1,89 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-bottom: 44px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: var(--fs-ui);
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.hint {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .title {
+    font-size: 40px;
+  }
+
+  .head {
+    margin-bottom: 32px;
+  }
+
+  /* [R] Side-scrolling plan (2.10). Drawn at least 1000 px wide, not 720, so the
+     room labels stay about 12 px and readable. */
+  .scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--margin));
+    padding: 0 var(--margin) 12px;
+  }
+
+  .svg {
+    width: max(100%, 1000px);
+    max-width: none;
+  }
+
+  .hint {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--fs-small);
+  }
+}
+
+/* Mobile [R]: the same side-scrolling box. */
+@media (max-width: 699.98px) {
+  .title {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .head {
+    margin-bottom: 24px;
+  }
+}

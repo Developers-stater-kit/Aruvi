@@ -1,0 +1,325 @@
+/* Hero, House board: 960 tall on forest, picture 840, clay line. */
+.hero {
+  position: relative;
+  height: 960px;
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.picture {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 840px;
+}
+
+.title {
+  position: absolute;
+  z-index: var(--z-content);
+  left: var(--margin);
+  top: 680px;
+  width: min(600px, 45%);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 84px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.side {
+  position: absolute;
+  z-index: var(--z-content);
+  right: var(--margin);
+  bottom: 50px;
+  width: min(400px, 32%);
+}
+
+.h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Four materials: picture left, rows right. */
+.materials {
+  padding: 130px max(var(--margin), calc((100% - var(--content)) / 2));
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.wall {
+  height: 700px;
+}
+
+.materialsText {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.material {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: var(--line);
+}
+
+.material dt {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.material + .material {
+  margin-top: 24px;
+}
+
+.plan {
+  padding: 90px max(var(--margin), calc((100% - var(--content)) / 2)) 70px;
+  background: var(--limestone);
+}
+
+/* How we host: picture hangs from a straight laterite level at 120. */
+.host {
+  position: relative;
+  height: 1000px;
+}
+
+.level {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  height: 4px;
+  background: var(--laterite);
+}
+
+.hostPicture {
+  position: absolute;
+  right: 0;
+  top: 124px;
+  width: calc(940 / 1440 * 100%);
+  height: 616px;
+}
+
+.hostText {
+  position: absolute;
+  left: var(--margin);
+  top: 180px;
+  width: min(380px, 28%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.notes {
+  position: absolute;
+  left: calc(500 / 1440 * 100%);
+  right: var(--margin);
+  top: 790px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  font-size: var(--fs-ui);
+}
+
+@media (max-width: 1439.98px) {
+  .title {
+    font-size: 72px;
+  }
+
+  .h2 {
+    font-size: 48px;
+  }
+
+  .materials {
+    gap: 64px;
+  }
+
+  .hostText {
+    width: 30%;
+  }
+}
+
+/* Tablet and mobile [R]: picture on top, text on forest; sections stacked. */
+@media (max-width: 1199.98px) {
+  .hero {
+    height: auto;
+    padding-bottom: 56px;
+  }
+
+  .media {
+    position: relative;
+    height: 560px;
+  }
+
+  .picture {
+    height: 560px;
+  }
+
+  .edge {
+    display: none;
+  }
+
+  .title,
+  .side {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 0 var(--margin);
+    max-width: 680px;
+  }
+
+  .title {
+    padding-top: 40px;
+    font-size: 64px;
+    line-height: 1.08;
+  }
+
+  .side {
+    padding-top: 18px;
+  }
+
+  .materials {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 80px var(--margin);
+  }
+
+  .wall {
+    height: 560px;
+  }
+
+  .h2 {
+    font-size: 44px;
+  }
+
+  .material {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .plan {
+    padding: 80px var(--margin) 48px;
+  }
+
+  .host {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-bottom: 80px;
+  }
+
+  .level {
+    position: static;
+    display: block;
+  }
+
+  .hostPicture,
+  .hostText,
+  .notes {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  .hostPicture {
+    order: -1;
+    height: 460px;
+  }
+
+  .hostText,
+  .notes {
+    padding: 0 var(--margin);
+  }
+
+  .hostText {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .media {
+    height: 420px;
+  }
+
+  .picture {
+    height: 404px;
+  }
+
+  .edge {
+    display: block;
+  }
+
+  .title {
+    padding-top: 14px;
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+
+  .side {
+    font-size: var(--fs-ui);
+  }
+
+  .materials {
+    display: block;
+    padding: 0 0 56px;
+  }
+
+  .wall {
+    height: 440px;
+    margin-bottom: 32px;
+  }
+
+  .materialsText {
+    padding: 0 var(--margin);
+    gap: 24px;
+  }
+
+  .h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .material dt {
+    font-size: 24px;
+  }
+
+  .material dd {
+    font-size: var(--fs-ui);
+  }
+
+  .plan {
+    padding: 56px var(--margin) 40px;
+  }
+
+  .hostPicture {
+    height: 300px;
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
