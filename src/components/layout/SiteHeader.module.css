@@ -55,6 +55,10 @@
   gap: 34px;
   background: var(--forest);
   color: var(--ivory);
+  /* A hairline and soft shadow keep it apart from forest sections. */
+  box-shadow:
+    0 1px 0 rgb(244 239 230 / 0.14),
+    0 10px 30px rgb(0 0 0 / 0.18);
   animation: header-in var(--dur-fast) var(--ease-out);
 }
 

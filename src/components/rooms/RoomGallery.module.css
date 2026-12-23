@@ -34,7 +34,7 @@
   position: absolute;
   z-index: var(--z-content);
   right: var(--margin);
-  top: 600px;
+  top: 540px;
   display: flex;
   gap: 2px;
 }
@@ -136,7 +136,7 @@
   }
 
   .arrows {
-    top: 440px;
+    top: 400px;
   }
 
   .title {
@@ -177,7 +177,7 @@
   }
 
   .arrows {
-    top: 372px;
+    top: 352px;
     right: 8px;
   }
 

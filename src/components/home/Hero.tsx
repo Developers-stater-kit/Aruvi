@@ -2,7 +2,6 @@ import { home, notices } from "@/data/data-constant";
 import type { ImageId } from "@/types/content";
 import { ArtPicture } from "@/components/ui/ArtPicture";
 import { BookingBar } from "./BookingBar";
-import { HeroEdge } from "./HeroEdge";
 import s from "./Hero.module.css";
 
 /** Homepage hero, section 2 of the homepage table (2.3). */
@@ -18,7 +17,6 @@ export function Hero() {
         priority
       />
       <div className={s.shade} aria-hidden="true" />
-      <HeroEdge />
       <div className={s.copy}>
         <h1 id="home-title" className={s.title}>
           {hero.title}

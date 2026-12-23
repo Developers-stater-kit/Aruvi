@@ -16,14 +16,9 @@ export const metadata: Metadata = {
 };
 
 const HERO_EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 900, t: 60, levels: [[620, 650], [1040, 740], [1440, 820]] as const } },
-  tablet: { stroke: 4, shape: { width: 820, height: 600, t: 46, levels: [[430, 500], [820, 560]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 420, t: 26, levels: [[190, 350], [390, 390]] as const } },
-};
-
-const MENU_LINE = {
-  stroke: 3,
-  shape: { width: 1312, height: 140, t: 26, levels: [[340, 20], [676, 56], [1010, 92], [1312, 128]] as const },
+  desktop: { stroke: 0, shape: { width: 1440, height: 900, t: 0, levels: [[1440, 600]] as const } },
+  tablet: { stroke: 0, shape: { width: 820, height: 600, t: 0, levels: [[820, 470]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 420, t: 0, levels: [[390, 330]] as const } },
 };
 
 /** Dining, handoff 2.9. */
@@ -66,7 +61,6 @@ export default function DiningPage() {
           <p>{menu.text}</p>
         </div>
         <div className={s.columns}>
-          <SteppedEdge desktop={MENU_LINE} line="laterite" className={s.menuLine} />
           <div className={s.byYear}>{seasons.map(column)}</div>
           <div className={s.byNow}>{order.map(column)}</div>
         </div>

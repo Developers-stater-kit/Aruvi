@@ -30,12 +30,9 @@ export const viewport: Viewport = {
 /**
  * Decided before first paint, so nothing jumps:
  * - data-intro="on": the preloader plays on the first page of a visit.
- * - data-reveal="pending": M1, the hero line falling into place, on the first
- *   homepage view of a visit. It waits for the intro, and gives up 1 second
- *   after the intro if the picture is not ready.
- * Neither happens with reduced motion.
+ * Never with reduced motion.
  */
-const motionScript = `try{var d=document.documentElement,s=sessionStorage;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){if(!s.getItem("aruvi-intro")){d.dataset.intro="on"}if(location.pathname==="/"&&!s.getItem("aruvi-reveal")){d.dataset.reveal="pending"}}}catch(e){}`;
+const motionScript = `try{var d=document.documentElement,s=sessionStorage;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){if(!s.getItem("aruvi-intro")){d.dataset.intro="on"}}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Preloader />
         <SmoothScroll />
         <ScrollMotion />

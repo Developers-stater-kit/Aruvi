@@ -1,5 +1,5 @@
 /**
- * Timing shared by the preloader, the hero line (M1) and the scroll reveals.
+ * Timing shared by the preloader, the hero and the scroll reveals.
  * The head script in the root layout sets html[data-intro="on"] on the first
  * page of a visit (never with reduced motion). The preloader sets "lift" and
  * dispatches INTRO_REVEAL as its curtain rises, then sets data-intro="done".

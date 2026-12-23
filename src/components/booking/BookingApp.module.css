@@ -1,5 +1,5 @@
 .placeholder {
-  min-height: 70vh;
+  min-height: calc(70vh / var(--zoom));
 }
 
 /* Reserve board: content from 316 (86 under the line), columns 1fr 372, gap 72. */

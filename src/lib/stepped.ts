@@ -21,7 +21,12 @@ export function linePath(levels: readonly Level[], t: number, width: number): st
   for (let i = 0; i < levels.length - 1; i += 1) {
     const [x, y] = levels[i];
     const next = levels[i + 1][1];
-    if (t <= 0 || y === next) continue;
+    if (y === next) continue;
+    // t = 0: a square corner, used to mask a picture into a plain rectangle.
+    if (t <= 0) {
+      d += ` H${x} V${next}`;
+      continue;
+    }
     const r = (n: number) => Math.round(n * 10) / 10;
     d += ` H${r(x - t)} C${r(x + 0.4 * t)} ${y} ${r(x - 0.4 * t)} ${next} ${r(x + t)} ${next}`;
   }

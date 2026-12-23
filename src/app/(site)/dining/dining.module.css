@@ -77,7 +77,8 @@
 }
 
 .byYear .column {
-  padding-top: calc(28px + var(--i) * 36px);
+  padding-top: 28px;
+  border-top: 2px solid var(--laterite);
 }
 
 .season {
@@ -119,6 +120,7 @@
   padding: 100px 80px 100px max(var(--margin), calc(100% - var(--content) / 2));
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 20px;
 }
 

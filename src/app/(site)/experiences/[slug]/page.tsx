@@ -16,8 +16,8 @@ const all = experiences as Experience[];
 const find = (slug: string) => all.find((e) => e.slug === slug);
 
 const CLOSING_EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 640, t: 60, levels: [[760, 420], [1440, 560]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 320, t: 26, levels: [[200, 250], [390, 290]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 640, t: 0, levels: [[1440, 380]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 320, t: 0, levels: [[390, 236]] as const } },
 };
 
 export const dynamicParams = false;

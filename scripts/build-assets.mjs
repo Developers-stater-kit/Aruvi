@@ -29,7 +29,7 @@ async function convertImages() {
   for (const file of files) {
     const name = file.replace(/\.(jpe?g|png)$/i, ".webp");
     const info = await sharp(path.join(srcImages, file))
-      .webp({ quality: 88, effort: 6 })
+      .webp({ quality: 92, smartSubsample: true, effort: 6 })
       .toFile(path.join(outImages, name));
     console.log(`image  ${name.padEnd(16)} ${info.width}×${info.height}  ${Math.round(info.size / 1024)} KB`);
   }

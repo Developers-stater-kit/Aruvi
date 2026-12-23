@@ -16,8 +16,8 @@ import s from "./Confirmation.module.css";
 const copy = bookingCopy.confirmation;
 
 const EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 640, t: 60, levels: [[960, 390], [1440, 570]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 320, t: 26, levels: [[200, 250], [390, 290]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 640, t: 0, levels: [[1440, 350]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 320, t: 0, levels: [[390, 236]] as const } },
 };
 
 /**

@@ -126,7 +126,7 @@ export function ScrollMotion() {
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
         const progress = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-        el.style.setProperty("--px", `${((0.5 - progress) * r.height * 0.14).toFixed(1)}px`);
+        el.style.setProperty("--px", `${((0.5 - progress) * r.height * 0.09).toFixed(1)}px`);
       });
     };
     function schedule() {

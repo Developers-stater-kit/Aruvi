@@ -72,7 +72,7 @@ export function SeasonDial({ seasons, start, updatesUrl = false, showSuggested =
                 aria-hidden={i === picture ? undefined : true}
                 fill
                 sizes="100vw"
-                quality={75}
+                quality={90}
                 loading="lazy"
                 draggable={false}
                 className={cx(s.picture, i === picture && s.pictureOn)}

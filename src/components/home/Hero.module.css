@@ -1,11 +1,11 @@
 /*
  * Cinematic hero [R, at the client's request after the board 04 build]:
  * the picture fills the screen below the header, the headline sits on it in
- * ivory, and the stepped stream line rises along the bottom (M1).
+ * ivory, and the booking bar rests on its lower edge. No stepped edge.
  */
 .hero {
   position: relative;
-  height: clamp(680px, calc(100svh - var(--header-h)), 1040px);
+  height: clamp(640px, calc(100svh / var(--zoom) - var(--header-h)), 1100px);
   overflow: hidden;
   background: var(--forest);
 }
@@ -34,38 +34,11 @@
     linear-gradient(to right, rgb(21 33 29 / 0.45) 0%, rgb(21 33 29 / 0) 55%);
 }
 
-.edges {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* The edge drawings hang from the bottom of the hero, not the top. */
-.edges svg {
-  top: auto;
-  bottom: -1px;
-}
-
-/* M1: while the reveal is pending or running, the start line is drawn. */
-.startEdge {
-  display: none;
-}
-
-:global(html[data-reveal="pending"]) .startEdge,
-:global(html[data-reveal="running"]) .startEdge {
-  display: inline;
-}
-
-:global(html[data-reveal="pending"]) .finalEdge,
-:global(html[data-reveal="running"]) .finalEdge {
-  display: none;
-}
-
 .copy {
   position: absolute;
   z-index: var(--z-content);
   left: var(--margin);
-  bottom: 230px;
+  bottom: 150px;
   width: min(820px, 62%);
   display: flex;
   flex-direction: column;
@@ -98,14 +71,16 @@
   position: absolute;
   z-index: var(--z-content);
   left: var(--margin);
-  bottom: 14px;
+  bottom: 24px;
 }
 
 .notice {
   position: absolute;
   z-index: var(--z-content);
   right: var(--margin);
-  bottom: 10px;
+  bottom: 24px;
+  color: var(--ivory);
+  opacity: 0.85;
   font-size: var(--fs-small);
 }
 
@@ -116,18 +91,18 @@
   }
 
   .copy {
-    bottom: 210px;
+    bottom: 136px;
   }
 }
 
 /* Tablet: no booking bar; headline and short text together. */
 @media (max-width: 1199.98px) {
   .hero {
-    height: clamp(620px, calc(100svh - var(--header-h)), 1000px);
+    height: clamp(600px, calc(100svh / var(--zoom) - var(--header-h)), 1100px);
   }
 
   .copy {
-    bottom: 160px;
+    bottom: 80px;
     width: min(600px, calc(100% - 2 * var(--margin)));
     gap: 18px;
   }
@@ -160,7 +135,7 @@
 @media (max-width: 699.98px) {
   .hero {
     /* Leaves room for the fixed booking bar, so the stream line shows. */
-    height: clamp(540px, calc(100svh - var(--header-h) - 84px), 800px);
+    height: clamp(540px, calc(100svh / var(--zoom) - var(--header-h) - 84px), 900px);
   }
 
   .shade {
@@ -170,7 +145,7 @@
   .copy {
     left: var(--margin);
     right: var(--margin);
-    bottom: 104px;
+    bottom: 40px;
     width: auto;
     gap: 14px;
   }

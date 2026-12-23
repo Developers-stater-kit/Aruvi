@@ -2,9 +2,9 @@
 .details {
   display: grid;
   grid-template-columns:
-    [full-start] minmax(var(--margin), 1fr)
-    [content-start] 500px minmax(0, 768px)
-    [content-end] minmax(var(--margin), 1fr) [full-end];
+    [full-start] var(--margin)
+    [content-start] minmax(0, 5fr) minmax(0, 8fr)
+    [content-end] var(--margin) [full-end];
   grid-template-rows: auto auto 1fr;
   min-height: 420px;
   padding-top: 100px;
@@ -20,6 +20,7 @@
 .lead {
   grid-column: 2;
   grid-row: 1;
+  padding-right: 64px;
   display: flex;
   flex-direction: column;
   gap: 16px;

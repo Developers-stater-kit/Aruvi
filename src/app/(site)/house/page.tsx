@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const HERO_EDGES = {
-  desktop: { stroke: 2, shape: { width: 1440, height: 960, t: 60, levels: [[560, 620], [1010, 740], [1440, 810]] as const } },
-  mobile: { stroke: 2, shape: { width: 390, height: 420, t: 26, levels: [[200, 350], [390, 390]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 960, t: 0, levels: [[1440, 580]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 420, t: 0, levels: [[390, 330]] as const } },
 };
 
 /** The House, handoff 2.10. */
@@ -54,7 +54,6 @@ export default function HousePage() {
       </section>
 
       <section className={s.host} aria-labelledby="host-title">
-        <span className={s.level} aria-hidden="true" />
         <Picture id={host.image as ImageId} sizes="(max-width: 1199px) 100vw, 940px" className={s.hostPicture} />
         <div className={s.hostText}>
           <h2 id="host-title" className={s.h2}>

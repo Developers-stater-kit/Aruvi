@@ -13,10 +13,10 @@ const assets = images as Record<ImageId, ImageAsset>;
 const SWIPE_MIN = 50;
 
 const EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 760, t: 60, levels: [[700, 640], [1440, 735]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 760, t: 0, levels: [[1440, 596]] as const } },
   /* [R] tablet: 820 x 560 picture, one step. */
-  tablet: { stroke: 4, shape: { width: 820, height: 580, t: 46, levels: [[420, 480], [820, 545]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 500, t: 26, levels: [[210, 420], [390, 460]] as const } },
+  tablet: { stroke: 0, shape: { width: 820, height: 580, t: 0, levels: [[820, 456]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 500, t: 0, levels: [[390, 400]] as const } },
 };
 
 /**
@@ -76,7 +76,7 @@ export function RoomGallery({ room }: { room: Room }) {
                 aria-hidden={on ? undefined : true}
                 fill
                 sizes="100vw"
-                quality={75}
+                quality={90}
                 preload={i === 0}
                 loading={i === 0 ? "eager" : "lazy"}
                 draggable={false}
@@ -114,7 +114,7 @@ export function RoomGallery({ room }: { room: Room }) {
             aria-pressed={i === index}
             onClick={() => setIndex(i)}
           >
-            <Image src={assets[item.image].src} alt="" width={132} height={88} sizes="132px" quality={70} className={s.thumbImg} />
+            <Image src={assets[item.image].src} alt="" width={132} height={88} sizes="132px" quality={75} className={s.thumbImg} />
           </button>
         ))}
       </div>

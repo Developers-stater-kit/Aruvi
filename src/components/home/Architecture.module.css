@@ -1,31 +1,34 @@
-/* Desktop, board 04: 1130 tall, forest, facade from x 330, edge in clay. */
+/* Desktop: forest. The facade runs from the content edge to the right edge
+   of the screen; below it the text on the left and the wall detail on the right.
+   [R] A grid in place of the board's fixed positions, so it holds at any
+   width, and a clear gap under the facade. */
 .section {
-  position: relative;
-  height: 1130px;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 64px;
+  padding: 0 var(--margin) var(--pad-n);
   background: var(--forest);
   color: var(--ivory);
 }
 
 .media {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  grid-column: 1 / -1;
+  height: clamp(480px, 42vw, 680px);
+  margin: 0 calc(-1 * var(--margin)) 96px 0;
 }
 
 .facade {
   position: absolute;
-  top: 0;
-  left: calc(330 / 1440 * 100%);
-  right: 0;
-  height: 700px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .copy {
-  position: absolute;
-  z-index: var(--z-content);
-  left: var(--margin);
-  top: 600px;
-  width: min(520px, 40%);
+  grid-column: 1;
+  align-self: start;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -52,23 +55,22 @@
 }
 
 .wall {
-  position: absolute;
-  z-index: var(--z-content);
-  right: var(--margin);
-  top: 760px;
-  width: min(420px, 30%);
-  height: 300px;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  width: min(480px, 100%);
+  aspect-ratio: 4 / 3;
 }
 
 .caption {
-  position: absolute;
-  z-index: var(--z-content);
-  right: calc(var(--margin) + min(420px, 30%) + 24px);
-  top: 960px;
-  width: 250px;
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  width: min(480px, 100%);
+  margin-top: 16px;
   font-size: var(--fs-small);
   line-height: 1.5;
-  text-align: right;
+  opacity: 0.85;
 }
 
 @media (max-width: 1439.98px) {
@@ -80,25 +82,21 @@
 /* Tablet, HomeTablet: two equal columns, no edge. */
 @media (max-width: 1199.98px) {
   .section {
-    height: auto;
-    display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
+    column-gap: 0;
+    padding: 0;
   }
 
   .media {
-    position: relative;
+    grid-column: auto;
     height: 480px;
-  }
-
-  .facade {
-    left: 0;
-    height: 480px;
+    margin: 0;
   }
 
   .copy {
-    position: static;
-    width: auto;
+    grid-column: auto;
+    align-self: center;
     padding: 40px var(--margin);
     gap: 14px;
   }
@@ -116,14 +114,9 @@
     display: inline;
   }
 
-  .wall,
-  .caption {
-    display: none;
-  }
-}
-
-@media (min-width: 700px) and (max-width: 1199.98px) {
-  .edge {
+  /* .section raises specificity above the picture frame's own display. */
+  .section .wall,
+  .section .caption {
     display: none;
   }
 }
@@ -136,15 +129,11 @@
   }
 
   .media {
-    height: 420px;
-  }
-
-  .facade {
-    height: 404px;
+    height: 360px;
   }
 
   .copy {
-    padding: 14px var(--margin) 64px;
+    padding: 28px var(--margin) 64px;
   }
 
   .title {

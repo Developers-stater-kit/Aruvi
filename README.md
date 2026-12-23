@@ -32,7 +32,7 @@ The brief allowed only M1 to M5 and ruled out a preloader, page transitions, scr
 | What | Where | Notes |
 | --- | --- | --- |
 | Intro curtain | `components/motion/Preloader.tsx` | First page of a visit only. The lockup wipes in, അരുവി rises, then the forest curtain lifts on the stepped line. 1.9 s at least, 4.2 s at most. |
-| Cinematic hero | `components/home/Hero.module.css` | The picture fills the screen below the header and settles from a slow zoom, with the headline in ivory over it. M1 now has the stream line **rise** along the bottom after the curtain lifts. |
+| Cinematic hero | `components/home/Hero.module.css` | The picture fills the screen below the header and settles from a slow zoom, with the headline in ivory over it and the booking bar on its lower edge. M1 (the hero line) was removed along with the stepped edges. |
 | Page transitions | `app/(site)/template.tsx`, `styles/motion.css` | React `<ViewTransition>`: the old page lifts and blurs away, and the new one rises through an opening clip. The room-picture morph (M3) still runs inside it. |
 | Scroll reveals | `components/motion/ScrollMotion.tsx` | Headings rise out of a mask, text lifts in, pictures open upward and settle from a zoom. Classes are removed once each element has arrived. |
 | Parallax | same | Pictures 320 px or taller drift about 7% slower than the page. |
@@ -42,6 +42,43 @@ The brief allowed only M1 to M5 and ruled out a preloader, page transitions, scr
 Every item is off for `prefers-reduced-motion` and in print. Without JavaScript nothing is hidden, and the curtain hides itself after 5 s if scripts fail. `/book` has no reveals or page transitions, so the booking flow stays immediate.
 
 Reveals read element positions on each scroll frame instead of using an `IntersectionObserver`, because Chromium applies a target's own `clip-path`: a fully clipped heading is never reported as visible and would stay hidden.
+
+## Straight picture edges and page scale: changed at the client's request
+
+**No stepped crops.** The handoff cut pictures along the stepped stream line (3.5): notched heroes, a four-step Season Dial, room cards hanging at three heights. The client found the crops odd, so every picture is now a plain rectangle:
+
+- `SteppedEdge` is kept as a mask: a shape with one level, or with `t: 0` (a square corner), and `stroke: 0` gives a straight edge and no line.
+- The Season Dial's seasons sit in one row along a straight line (`--step: 0px`).
+- The homepage room cards are three equal cards in a row, and the Dining menu columns share one straight rule.
+
+The stepped line now appears only in the logo, the intro, the route climb drawing, the house plan and the booking progress line.
+
+**Page scale.** At 100% the 1:1 boards felt too big, so `body` is zoomed by `--zoom` (tokens.css):
+
+| Screen | Zoom |
+| --- | --- |
+| Phones | 0.92 |
+| Tablets | 0.9 |
+| Laptops, 1200–1599 | 0.85 |
+| 1600 and up | 0.9 |
+
+- Media queries still use the real screen width.
+- Anything sized to the screen must divide by the zoom, e.g. `calc(100svh / var(--zoom))`.
+- The zoom sits on `body`, not `html`, so page height and scroll position are both in screen pixels, which smooth scrolling relies on.
+- `--content` now runs margin to margin (up to the 1920 page cap), so every section shares one left edge at every width.
+- Checked in Chromium. CSS `zoom` is supported in current Chrome, Edge, Safari and Firefox (126+).
+
+**Layout clean-up after the straight edges.** Without the stepped cuts, a few sections collided or drifted:
+
+- **Architecture (home):** now a two-column grid on forest. A full-bleed facade picture comes first, then the copy on the left, with the wall photo and its caption on the right. On tablet and phone the wall photo is hidden.
+- **Dining band (home):** the picture runs full width. Below it, the title sits on the left, and the text and link sit on the right.
+- **A day in season (home):** the picture stretches to the panel's height, so neither side has an empty foot.
+- **Rooms (home):** the three cards line up evenly, with no staggered offsets at any width.
+- **Condensed header:** has a hairline and a soft shadow, so it no longer merges into forest sections.
+- **Season details:** aligned to the page margins like every other section.
+- **House host:** the laterite rule is removed.
+- **Page and gallery heroes:** cut about 40 px higher so titles have room, with the gallery arrows moved to match.
+- **`<body suppressHydrationWarning>`:** silences warnings caused by browser extensions (such as Grammarly) adding attributes to `body`.
 
 **Logo.** The ARUVI wordmark from the handoff stays the logo, unchanged. `Lockup` in `components/brand/Wordmark.tsx` sets the stepped-stream symbol beside it, in the header, mobile menu, booking header, footer and intro.
 
@@ -65,7 +102,7 @@ src/
     data-constant.js   the single entry for all content and configuration
     content/*.js       the modules it re-exports
   lib/                 dates, season, pricing, availability, validation, format,
-                       stepped (line paths), easing, hooks, booking/* (rules, reducer, init)
+                       stepped (line paths), intro, hooks, booking/* (rules, reducer, init)
   styles/              tokens.css, base.css, type.css, motion.css
   types/content.ts     types for every content record
 tests/unit/            Vitest suites
@@ -80,7 +117,7 @@ The trade-off: a single file would exceed the 400-line rule several times over a
 
 ## Decisions where the handoff left room ([R])
 
-- **The M1 hero line** now rises along the bottom of the full-screen hero (see Motion above). The tablet edges on Dining, Experiences and the room gallery follow the handoff's [R] shapes, scaled to the 820 board.
+- **The M1 hero line** was removed with the stepped edges (see above). The tablet edges on Dining, Experiences and the room gallery follow the handoff's [R] shapes, scaled to the 820 board.
 - **Room panel price** shows the next season's sample rate until dates are chosen, then the real per-night total for the stored dates.
 - **The climb drawing on tablet** keeps the drawing but moves its labels into a four-column list underneath, because at 820 px the drawing's own labels would be about 10 px.
 - **House plan on tablet and phone** side-scrolls as specified, but is drawn at least 1000 px wide instead of 720, so room labels stay about 12 px.

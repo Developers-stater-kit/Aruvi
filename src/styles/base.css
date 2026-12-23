@@ -13,10 +13,13 @@ html {
   scroll-padding-top: calc(var(--header-condensed-h) + 24px);
 }
 
+/* Zoom sits on body, not html, so page height and scroll position are both
+   measured in screen pixels (smooth scroll relies on that). See --zoom. */
 body {
+  zoom: var(--zoom);
   margin: 0 auto;
   max-width: var(--page-max);
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   background: var(--ivory);
   color: var(--charcoal);
   font-family: var(--font-sans);

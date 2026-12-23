@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { home, rooms } from "@/data/data-constant";
 import type { Room } from "@/types/content";
-import { SteppedEdge } from "@/components/brand/SteppedEdge";
 import { Button } from "@/components/ui/Button";
 import { RoomImage } from "@/components/rooms/RoomImage";
 import { formatINR } from "@/lib/format";
 import { lowestRate } from "@/lib/season";
 import s from "./RoomsHang.module.css";
-
-const LINE = {
-  stroke: 4,
-  shape: { width: 1440, height: 300, t: 16, levels: [[540, 110], [950, 180], [1440, 250]] as const },
-};
 
 const SIZES = [
   "(max-width: 699px) 100vw, (max-width: 1199px) 90vw, 460px",
@@ -19,12 +13,11 @@ const SIZES = [
   "(max-width: 699px) 90vw, (max-width: 1199px) 45vw, 400px",
 ];
 
-/** "Twelve rooms, three kinds": three cards hanging from the stepped line (2.3). */
+/** "Twelve rooms, three kinds": three room cards in a row. */
 export function RoomsHang() {
   const { rooms: copy } = home;
   return (
     <section className={s.section} aria-labelledby="home-rooms">
-      <SteppedEdge desktop={LINE} line="laterite" className={s.line} />
       <h2 id="home-rooms" className={s.title}>
         {copy.title}
       </h2>

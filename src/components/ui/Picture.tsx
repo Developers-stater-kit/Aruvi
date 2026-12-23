@@ -41,7 +41,7 @@ export function Picture({ id, sizes, className, preload = false, focal, alt }: P
         sizes={sizes}
         preload={preload}
         loading={preload ? "eager" : "lazy"}
-        quality={75}
+        quality={90}
         className={s.img}
         draggable={false}
       />

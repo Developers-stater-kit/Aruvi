@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 820, t: 60, levels: [[440, 150], [900, 560], [1440, 700]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 820, t: 0, levels: [[440, 0], [1440, 520]] as const } },
   /* [R] tablet 820 x 560 and mobile 390 x 420, one step each. */
-  tablet: { stroke: 4, shape: { width: 820, height: 600, t: 46, levels: [[440, 470], [820, 560]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 440, t: 26, levels: [[200, 360], [390, 410]] as const } },
+  tablet: { stroke: 0, shape: { width: 820, height: 600, t: 0, levels: [[820, 446]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 440, t: 0, levels: [[390, 340]] as const } },
 };
 
 /** Experiences, handoff 2.7. */

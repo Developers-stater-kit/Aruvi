@@ -25,7 +25,7 @@ export function ArtPicture({ wide, narrow, className, tabletFocal, priority = fa
   const all = images as Record<ImageId, ImageAsset>;
   const w = all[wide];
   const n = all[narrow];
-  const common = { fill: true, sizes: "100vw", quality: 75 } as const;
+  const common = { fill: true, sizes: "100vw", quality: 90 } as const;
   const { props: wideProps } = getImageProps({ ...common, src: w.src, alt: w.alt });
   const {
     props: { srcSet: narrowSet },

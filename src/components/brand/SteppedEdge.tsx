@@ -21,7 +21,8 @@ interface SteppedEdgeProps {
 
 /**
  * The signature stepped stream edge (handoff 3.5), drawn over a picture or a
- * band. Heights and line width stay fixed in pixels; only x positions stretch
+ * band. At the client's request pictures now end in straight, square edges:
+ * a shape with one level (or t = 0) and stroke 0 is a plain mask. Heights and line width stay fixed in pixels; only x positions stretch
  * with the width. Decorative, so hidden from screen readers.
  */
 export function SteppedEdge({ desktop, tablet, mobile, fill, line, className }: SteppedEdgeProps) {
@@ -42,6 +43,7 @@ export function SteppedEdge({ desktop, tablet, mobile, fill, line, className }: 
           style={{ height: v.shape.height }}
         >
           {fill ? <path d={fillPath(v.shape)} fill={`var(--${fill})`} /> : null}
+          {v.stroke > 0 ? (
           <path
             d={linePath(v.shape.levels, v.shape.t, v.shape.width)}
             fill="none"
@@ -49,6 +51,7 @@ export function SteppedEdge({ desktop, tablet, mobile, fill, line, className }: 
             strokeWidth={v.stroke}
             vectorEffect="non-scaling-stroke"
           />
+          ) : null}
         </svg>
       ))}
     </>

@@ -13,8 +13,8 @@ import s from "./StayRoom.module.css";
 export type StayRoomLayout = "left" | "right" | "band";
 
 const BAND_EDGE = {
-  stroke: 2,
-  shape: { width: 1440, height: 980, t: 60, levels: [[480, 330], [1000, 560], [1440, 610]] as const },
+  stroke: 0,
+  shape: { width: 1440, height: 980, t: 0, levels: [[480, 0], [1440, 610]] as const },
 };
 
 const SIZES: Record<StayRoomLayout, string> = {

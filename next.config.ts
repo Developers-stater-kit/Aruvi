@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     // Widths from 9.4, plus the three board widths. Sources are never enlarged.
     deviceSizes: [390, 480, 768, 820, 1080, 1440, 1920],
     imageSizes: [96, 132, 220, 300],
-    qualities: [70, 75],
+    qualities: [75, 85, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
 };

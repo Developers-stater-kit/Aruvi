@@ -14,8 +14,8 @@ const all = articles as Article[];
 const find = (slug: string) => all.find((a) => a.slug === slug);
 
 const EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 680, t: 60, levels: [[720, 560], [1440, 640]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 380, t: 26, levels: [[200, 310], [390, 350]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 680, t: 0, levels: [[1440, 520]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 380, t: 0, levels: [[390, 290]] as const } },
 };
 
 export const dynamicParams = false;

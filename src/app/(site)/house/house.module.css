@@ -91,25 +91,18 @@
   background: var(--limestone);
 }
 
-/* How we host: picture hangs from a straight laterite level at 120. */
+/* How we host: picture on the right, text on the left. [R] The board's
+   laterite level above the picture was removed with the other stream-line
+   crops. */
 .host {
   position: relative;
   height: 1000px;
 }
 
-.level {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 120px;
-  height: 4px;
-  background: var(--laterite);
-}
-
 .hostPicture {
   position: absolute;
   right: 0;
-  top: 124px;
+  top: 120px;
   width: calc(940 / 1440 * 100%);
   height: 616px;
 }
@@ -227,11 +220,6 @@
     flex-direction: column;
     gap: 40px;
     padding-bottom: 80px;
-  }
-
-  .level {
-    position: static;
-    display: block;
   }
 
   .hostPicture,

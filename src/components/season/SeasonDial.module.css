@@ -1,13 +1,13 @@
 /*
  * Season Dial stage, boards SeasonDial / DialTablet / DialMobile (5.1).
- * Each season sits on one level of the stepped line. Level y = --l0 + n * --step.
+ * The seasons sit in a row on one straight line (--step 0; it was a stepped line).
  * Buttons and marker sit --off into each level (the first one on the margin).
  */
 .dial {
   --area: 660px;
   --pic-h: 636px;
   --l0: 520px;
-  --step: 32px;
+  --step: 0px;
   --off: 64px;
   --below: 30px;
   --marker: 26px;
@@ -38,7 +38,7 @@
 .picture {
   height: var(--pic-h) !important;
   object-fit: cover;
-  object-position: 50% 60%;
+  object-position: 50% 45%;
   opacity: 0;
   background: var(--limestone);
   transition: opacity var(--dur-dial) var(--ease-fade);
@@ -117,7 +117,7 @@
     --area: 600px;
     --pic-h: 580px;
     --l0: 470px;
-    --step: 30px;
+    --step: 0px;
     --off: 28px;
     --below: 24px;
     --marker: 22px;
@@ -155,7 +155,7 @@
     --area: 440px;
     --pic-h: 420px;
     --l0: 330px;
-    --step: 22px;
+    --step: 0px;
     --off: 14px;
     --tab-w: 25%;
   }

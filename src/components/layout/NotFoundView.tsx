@@ -6,8 +6,8 @@ import { Picture } from "@/components/ui/Picture";
 import s from "./NotFoundView.module.css";
 
 const EDGES = {
-  desktop: { stroke: 4, shape: { width: 1440, height: 600, t: 60, levels: [[760, 480], [1440, 560]] as const } },
-  mobile: { stroke: 3, shape: { width: 390, height: 340, t: 26, levels: [[200, 280], [390, 320]] as const } },
+  desktop: { stroke: 0, shape: { width: 1440, height: 600, t: 0, levels: [[1440, 440]] as const } },
+  mobile: { stroke: 0, shape: { width: 390, height: 340, t: 0, levels: [[390, 262]] as const } },
 };
 
 /** 404, handoff 2.17. No animation. */

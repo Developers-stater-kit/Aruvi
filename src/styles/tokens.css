@@ -46,8 +46,11 @@
   --sp-150: 150px;
 
   /* Layout, 3.4. Desktop is the default; media queries below swap values. */
-  --content: 1312px;
+  /* Content runs margin to margin, up to the page cap. (It was 1312, which
+     matched the margins only at exactly 1440; with --zoom the page is laid
+     out wider, and blocks aligned to the margin no longer lined up.) */
   --page-max: 1920px;
+  --content: calc(var(--page-max) - 2 * var(--margin));
   --margin: 64px;
   --col-gap: 24px;
   --header-h: 88px;
@@ -84,6 +87,18 @@
   --dur-dial: 600ms;
   --dur-gallery: 400ms;
   --dur-step-marker: 500ms;
+
+  /* Whole-page scale [R, client request: "too big at 100%"]. The boards were
+     drawn at 1:1; the build shows them a little smaller, as if the browser
+     were zoomed out. Media queries still use the real screen width. Anything
+     sized to the screen (100vh, 100svh) must divide by --zoom. */
+  --zoom: 0.85;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --zoom: 0.9;
+  }
 }
 
 /* 1200 to 1439: margin 48 (3.4) */
@@ -103,6 +118,7 @@
     --pad-n: 80px;
     --pad-s: 80px;
     --dur-dial: 600ms;
+    --zoom: 0.9;
   }
 }
 
@@ -124,6 +140,7 @@
     --pad-s: 56px;
     --fixed-bar-h: 84px;
     --dur-dial: 450ms;
+    --zoom: 0.92;
   }
 }
 
